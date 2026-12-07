@@ -15,6 +15,15 @@ Release notes
   * 1: Refactoring, Maven as buildtool, _September 2023_
   * 0: Beta release, _August 2023_
 
+v11.0.5 December 12, 2026
+-------------------------
+
+Correcting an exception message:
+
+(old) wrong: Failed to deserialize (data goes here) with data ("filename_here").
+(new) right: Failed to deserialize (data goes here) in file named "filename_here".
+
+
 v11.0.4 October 24, 2026
 ------------------------
 

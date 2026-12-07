@@ -447,7 +447,7 @@ public final class DbEngine2<T extends DbData<?>> extends AbstractDb<T> {
             addToIndexes(deserializedData);
 
         } catch (Exception e) {
-            throw new DbException("Failed to deserialize " + lineOfData + " with data (\"" + fileName + "\"). Caused by: " + e);
+            throw new DbException("Failed to deserialize " + lineOfData + " in file named \"" + fileName + "\". Caused by: " + e);
         }
     }
 

@@ -127,7 +127,7 @@ Maven
 <dependency>
     <groupId>com.renomad</groupId>
     <artifactId>minum</artifactId>
-    <version>11.0.4</version>
+    <version>11.0.5</version>
 </dependency>
 ```
 
