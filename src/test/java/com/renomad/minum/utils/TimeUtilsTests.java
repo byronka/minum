@@ -15,7 +15,6 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 
 import static com.renomad.minum.testing.TestFramework.*;
-import static com.renomad.minum.testing.TestFramework.shutdownTestingContext;
 
 public class TimeUtilsTests {
 

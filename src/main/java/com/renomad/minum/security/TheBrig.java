@@ -4,7 +4,6 @@ import com.renomad.minum.database.AbstractDb;
 import com.renomad.minum.state.Context;
 import com.renomad.minum.logging.ILogger;
 import com.renomad.minum.utils.ThrowingRunnable;
-import com.renomad.minum.utils.TimeUtils;
 
 import java.io.IOException;
 import java.util.*;
@@ -73,7 +72,7 @@ public final class TheBrig implements ITheBrig {
                     down cleanly
                      */
 
-                    logger.logDebug(() -> String.format("%s TheBrig is stopped.%n", TimeUtils.getTimestampIsoInstant()));
+                    logger.logDebug(() -> "TheBrig is stopped");
                     Thread.currentThread().interrupt();
                     break;
                 }

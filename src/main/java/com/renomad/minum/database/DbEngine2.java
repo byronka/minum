@@ -149,6 +149,7 @@ public final class DbEngine2<T extends DbData<?>> extends AbstractDb<T> {
         super(dbDirectory, context, instance, fileUtils);
 
         try {
+            logger.logDebug(() -> "Initializing a DbEngine2 database for type "+instance.getClass().getSimpleName()+" in directory: " + normalizeDirectoryPath(dbDirectory));
             this.databaseConsolidator = new DatabaseConsolidator(dbDirectory, context, fileUtils);
             this.databaseAppender = new DatabaseAppender(dbDirectory, context, fileUtils);
         } catch (IOException ex) {
@@ -338,7 +339,7 @@ public final class DbEngine2<T extends DbData<?>> extends AbstractDb<T> {
     }
 
     private void loadDataFromDisk() throws IOException {
-        logger.logDebug(() -> "Loading data from disk. Db Engine2. Directory: " + dbDirectory);
+        logger.logDebug(() -> "Loading data from disk for " + this);
 
         // if we find the "index.ddps" file, it means we are looking at an old
         // version of the database.  Update it to the new version, and then afterwards
@@ -447,7 +448,7 @@ public final class DbEngine2<T extends DbData<?>> extends AbstractDb<T> {
             addToIndexes(deserializedData);
 
         } catch (Exception e) {
-            throw new DbException("Failed to deserialize " + lineOfData + " with data (\"" + fileName + "\"). Caused by: " + e);
+            throw new DbException("Failed to deserialize " + lineOfData + " in file named \"" + fileName + "\". Caused by: " + e);
         }
     }
 
@@ -512,6 +513,7 @@ public final class DbEngine2<T extends DbData<?>> extends AbstractDb<T> {
             throw new DbException("This method must be run before the database loads data from disk.  Typically, " +
                     "it should be run immediately after the database is created.  See this method's documentation");
         }
+        logger.logDebug(() -> "Adding an index (\""+indexName+"\") to " + this);
         super.registerIndex(indexName, keyObtainingFunction);
         return this;
     }
@@ -531,8 +533,10 @@ public final class DbEngine2<T extends DbData<?>> extends AbstractDb<T> {
      */
     @Override
     public void stop() throws IOException {
+        logger.logDebug(() -> "Stopping this database: " + this);
         context.removeFromPaths(this.dbDirectory);
         this.databaseAppender.flush();
+        logger.logDebug(() -> "Database stopped: " + this);
     }
 
     /**
@@ -542,5 +546,10 @@ public final class DbEngine2<T extends DbData<?>> extends AbstractDb<T> {
     @Override
     public void stop(int count, long sleepTime) throws IOException {
         this.stop();
+    }
+
+    @Override
+    public String toString() {
+        return "DbEngine2. type="+this.emptyInstance.getClass().getSimpleName()+", dbDirectory=" + normalizeDirectoryPath(dbDirectory);
     }
 }

@@ -29,7 +29,7 @@ Web frameworks
 
 | Minum | Javalin | Spring Boot |
 |-------|---------|-------------|
-| 6,922 | 148,744 | 1,085,405   |
+| 6,937 | 148,744 | 1,085,405   |
 
 
 Our project is 22 times smaller than [Javalin](https://javalin.io/),
@@ -76,7 +76,7 @@ to hinder that choice.
 
 | Minum | Postgresql | MySQL     | SQLite  |
 |-------|------------|-----------|---------|
-| 1,252 | 1,300,000  | 1,500,000 | 116,000 |
+| 1,270 | 1,300,000  | 1,500,000 | 116,000 |
 
 
 Logging
@@ -124,7 +124,7 @@ development_handbook in the docs.
 
 | Minum | Jobrunr |
 |-------|---------|
-| 157   | 22,581  |
+| 155   | 22,581  |
 
 
 Various helpful utilities
@@ -155,7 +155,7 @@ in the minum.config.
 
 | Minum | OWASP AppSensor | Spring Security |
 |-------|-----------------|-----------------|
-| 201   | 24,668          | 100,544         |
+| 200   | 24,668          | 100,544         |
 
 
 Javascript utilities

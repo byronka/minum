@@ -127,7 +127,7 @@ Maven
 <dependency>
     <groupId>com.renomad</groupId>
     <artifactId>minum</artifactId>
-    <version>11.0.4</version>
+    <version>11.0.5</version>
 </dependency>
 ```
 
@@ -190,7 +190,7 @@ _Lines of production code (including required dependencies)_
 
 | Minum | Javalin | Spring Boot |
 |-------|---------|-------------|
-| 6,922 | 141,048 | 1,085,405   |
+| 6,937 | 141,048 | 1,085,405   |
 
 See [a size comparison in finer detail](docs/size_comparisons.md)
 

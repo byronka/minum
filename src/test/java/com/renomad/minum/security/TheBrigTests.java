@@ -138,7 +138,7 @@ public class TheBrigTests {
         assertTrue(true, "We should get here without an exception");
         assertTrue(logger.doesMessageExist("TheBrig has been told to stop", 8));
         assertTrue(logger.doesMessageExist("TheBrig: Sending interrupt to thread", 8));
-        assertTrue(logger.doesMessageExist("TheBrig is stopped.", 8));
+        assertTrue(logger.doesMessageExist("TheBrig is stopped", 8));
     }
 
     /**

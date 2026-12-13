@@ -1068,7 +1068,7 @@ public class DbEngine2Tests {
 
         var ex = assertThrows(DbException.class, () -> db.readAndDeserialize("THIS IS INVALID DATA", "myfile"));
 
-        assertEquals(ex.getMessage(), "Failed to deserialize THIS IS INVALID DATA with data (\"myfile\"). Caused by: java.lang.NumberFormatException: For input string: \"THIS IS INVALID DATA\"");
+        assertEquals(ex.getMessage(), "Failed to deserialize THIS IS INVALID DATA in file named \"myfile\". Caused by: java.lang.NumberFormatException: For input string: \"THIS IS INVALID DATA\"");
         logger.getActiveLogLevels().put(LoggingLevel.TRACE, false);
     }
 
@@ -1087,7 +1087,7 @@ public class DbEngine2Tests {
 
         var ex = assertThrows(DbException.class, () -> db.readAndDeserialize("THIS IS INVALID DATA", "myfile"));
 
-        assertEquals(ex.getMessage(), "Failed to deserialize THIS IS INVALID DATA with data (\"myfile\"). Caused by: com.renomad.minum.utils.InvariantException: deserialization of Fubar{index=0, a=0, b=''} resulted in a null value. Was the serialization method implemented properly?");
+        assertEquals(ex.getMessage(), "Failed to deserialize THIS IS INVALID DATA in file named \"myfile\". Caused by: com.renomad.minum.utils.InvariantException: deserialization of Fubar{index=0, a=0, b=''} resulted in a null value. Was the serialization method implemented properly?");
         logger.getActiveLogLevels().put(LoggingLevel.TRACE, false);
     }
 

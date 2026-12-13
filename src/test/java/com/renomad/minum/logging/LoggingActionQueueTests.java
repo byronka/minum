@@ -2,8 +2,6 @@ package com.renomad.minum.logging;
 
 import com.renomad.minum.state.Context;
 import com.renomad.minum.testing.TestFramework;
-import com.renomad.minum.utils.FileUtils;
-import com.renomad.minum.utils.IFileUtils;
 import com.renomad.minum.utils.MyThread;
 import com.renomad.minum.utils.RunnableWithDescription;
 import org.junit.*;

@@ -1,7 +1,6 @@
 package com.renomad.minum.utils;
 
 import com.renomad.minum.logging.LoggingLevel;
-import com.renomad.minum.security.ForbiddenUseException;
 import com.renomad.minum.state.Constants;
 import com.renomad.minum.state.Context;
 import com.renomad.minum.logging.TestLogger;

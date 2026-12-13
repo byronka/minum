@@ -9,10 +9,7 @@ import org.junit.Test;
 import org.junit.rules.TestWatcher;
 import org.junit.runner.Description;
 
-import java.security.NoSuchAlgorithmException;
-
 import static com.renomad.minum.testing.TestFramework.*;
-import static com.renomad.minum.testing.TestFramework.shutdownTestingContext;
 
 public class CryptoUtilsTests {
 

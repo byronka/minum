@@ -3,8 +3,6 @@ package com.renomad.minum.sampledomain;
 import com.renomad.minum.logging.TestLogger;
 import com.renomad.minum.state.Context;
 import com.renomad.minum.testing.TestFramework;
-import com.renomad.minum.utils.FileUtils;
-import com.renomad.minum.utils.IFileUtils;
 import com.renomad.minum.utils.LRUCache;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;

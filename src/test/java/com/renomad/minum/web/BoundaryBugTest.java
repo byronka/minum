@@ -7,7 +7,6 @@ import org.junit.rules.TestWatcher;
 import org.junit.runner.Description;
 
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 import static com.renomad.minum.testing.TestFramework.*;

@@ -14,7 +14,6 @@ import org.junit.rules.TestWatcher;
 import org.junit.runner.Description;
 
 import java.io.IOException;
-import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
@@ -206,9 +205,6 @@ public class FullSystemTests {
         TestLogger logger = (TestLogger) context.getLogger();
         FileUtils fileUtils = new FileUtils(logger, context.getConstants());
         FullSystem.closeCore(logger, context, null, null, "Born to fly", fileUtils);
-
-        // should find that our server has said it is closed
-        assertTrue(logger.doesMessageExist("Born to fly says: Goodbye world!"));
 
         // should not find any messages about stopping the servers
         assertThrows(TestLoggerException.class, () -> logger.doesMessageExist("Stopping the"));

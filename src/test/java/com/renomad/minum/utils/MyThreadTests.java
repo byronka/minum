@@ -11,7 +11,6 @@ import org.junit.rules.TestWatcher;
 import org.junit.runner.Description;
 
 import static com.renomad.minum.testing.TestFramework.*;
-import static com.renomad.minum.testing.TestFramework.shutdownTestingContext;
 
 public class MyThreadTests {
 

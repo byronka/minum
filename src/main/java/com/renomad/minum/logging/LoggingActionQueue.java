@@ -57,7 +57,7 @@ final class LoggingActionQueue implements AbstractActionQueue {
                 this only gets called when we are trying to shut everything
                 down cleanly
                  */
-                Logger.logHelper(() -> String.format("%s LoggingActionQueue for %s is stopped.%n", TimeUtils.getTimestampIsoInstant(), name), LoggingLevel.DEBUG, enabledLogLevels, this);
+                Logger.logHelper(() -> String.format("LoggingActionQueue for %s is stopped", name), LoggingLevel.DEBUG, enabledLogLevels, this);
                 Thread.currentThread().interrupt();
             }
         };
@@ -97,15 +97,15 @@ final class LoggingActionQueue implements AbstractActionQueue {
      */
     @Override
     public void stop(int count, long sleepTime) {
-        Logger.logHelper(() -> String.format("%s Stopping queue %s%n", TimeUtils.getTimestampIsoInstant(), this), LoggingLevel.DEBUG, enabledLogLevels, this);
+        Logger.logHelper(() -> String.format("Stopping queue %s", this), LoggingLevel.DEBUG, enabledLogLevels, this);
         stop = true;
         for (int i = 0; i < count; i++) {
             if (queue.isEmpty()) return;
-            Logger.logHelper(() -> String.format("%s Queue not yet empty, has %d elements. waiting...%n", TimeUtils.getTimestampIsoInstant(), queue.size()), LoggingLevel.DEBUG, enabledLogLevels, this);
+            Logger.logHelper(() -> String.format("Queue not yet empty, has %d elements. waiting...", queue.size()), LoggingLevel.DEBUG, enabledLogLevels, this);
             MyThread.sleep(sleepTime);
         }
         isStoppedStatus = true;
-        Logger.logHelper(() -> String.format("%s Queue %s has %d elements left but we're done waiting.  Queue toString: %s",TimeUtils.getTimestampIsoInstant(), this, queue.size(), queue), LoggingLevel.DEBUG, enabledLogLevels, this);
+        Logger.logHelper(() -> String.format("Queue %s has %d elements left but we're done waiting.  Queue toString: %s",this, queue.size(), queue), LoggingLevel.DEBUG, enabledLogLevels, this);
     }
 
     /**

@@ -11,7 +11,6 @@ import org.junit.rules.TestWatcher;
 import org.junit.runner.Description;
 
 import java.net.MalformedURLException;
-import java.net.ServerSocket;
 import java.net.URI;
 import java.nio.file.Path;
 import java.util.Properties;

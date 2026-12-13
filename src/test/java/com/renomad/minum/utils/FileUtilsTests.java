@@ -1,6 +1,5 @@
 package com.renomad.minum.utils;
 
-import com.renomad.minum.database.DbException;
 import com.renomad.minum.security.ForbiddenUseException;
 import com.renomad.minum.state.Constants;
 import com.renomad.minum.state.Context;

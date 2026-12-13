@@ -11,7 +11,6 @@ import org.junit.*;
 import org.junit.rules.TestWatcher;
 import org.junit.runner.Description;
 
-import java.io.IOException;
 import java.util.concurrent.Executors;
 
 import static com.renomad.minum.testing.TestFramework.*;

@@ -87,10 +87,10 @@ public final class FileUtils implements IFileUtils {
         logger.logDebug(() -> "Creating a directory " + directory);
         boolean directoryExists = Files.exists(directory);
         if (directoryExists) {
-            logger.logDebug(() -> "Directory: (" + directory + ") Already exists. Returning.");
+            logger.logDebug(() -> "Directory already exists, returning.  Path is " + directory);
         } else {
             innerCreateDirectory(directory);
-            logger.logDebug(() -> "Directory: " + directory + " created");
+            logger.logDebug(() -> "Directory was created: " + directory);
         }
     }
 

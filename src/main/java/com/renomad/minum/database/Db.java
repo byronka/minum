@@ -68,6 +68,7 @@ public final class Db<T extends DbData<?>> extends AbstractDb<T> {
 
     Db(Path dbDirectory, Context context, T instance, IFileUtils fileUtils) {
         super(dbDirectory, context, instance, fileUtils);
+        logger.logDebug(() -> "Initializing a DbClassic database for type "+instance.getClass().getSimpleName()+" in directory: " + normalizeDirectoryPath(dbDirectory));
         this.hasLoadedData = false;
         this.fullPathForIndexFile = dbDirectory.resolve("index" + DATABASE_FILE_SUFFIX);
         this.actionQueue = new ActionQueue("DatabaseWriter " + dbDirectory, context).initialize();
@@ -219,7 +220,7 @@ public final class Db<T extends DbData<?>> extends AbstractDb<T> {
      * method is run by various programs when the system first loads.
      */
     private void loadDataFromDisk() throws IOException, ParseException {
-        logger.logDebug(() -> "Loading data from disk. Db classic. Directory: " + dbDirectory);
+        logger.logDebug(() -> "Loading data from disk for " + this);
 
         // check if the folder has content for a DbEngine2 database, meaning we
         // need to convert it back to the classic DB file structure.
@@ -364,6 +365,7 @@ public final class Db<T extends DbData<?>> extends AbstractDb<T> {
             throw new DbException("This method must be run before the database loads data from disk.  Typically, " +
                     "it should be run immediately after the database is created.  See this method's documentation");
         }
+        logger.logDebug(() -> "Adding an index (\""+indexName+"\") to " + this);
         super.registerIndex(indexName, keyObtainingFunction);
         return this;
     }
@@ -404,8 +406,14 @@ public final class Db<T extends DbData<?>> extends AbstractDb<T> {
      */
     @Override
     public void stop(int count, long sleepTime) {
+        logger.logDebug(() -> "Stopping this database: " + this);
         context.removeFromPaths(this.dbDirectory);
         actionQueue.stop(count, sleepTime);
+        logger.logDebug(() -> "Database stopped: " + this);
     }
 
+    @Override
+    public String toString() {
+        return "DbClassic. type="+this.emptyInstance.getClass().getSimpleName()+", dbDirectory=" + normalizeDirectoryPath(dbDirectory);
+    }
 }

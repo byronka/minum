@@ -15,7 +15,6 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import static com.renomad.minum.testing.TestFramework.*;
-import static com.renomad.minum.testing.TestFramework.shutdownTestingContext;
 
 public class StringUtilsTests {
 

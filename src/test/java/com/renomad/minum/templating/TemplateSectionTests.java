@@ -3,7 +3,6 @@ package com.renomad.minum.templating;
 import com.renomad.minum.logging.TestLogger;
 import com.renomad.minum.state.Context;
 import com.renomad.minum.testing.TestFramework;
-import com.renomad.minum.utils.InvariantException;
 import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;

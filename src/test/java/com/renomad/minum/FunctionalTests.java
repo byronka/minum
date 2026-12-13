@@ -14,7 +14,6 @@ import org.junit.*;
 
 import java.io.IOException;
 import java.net.Socket;
-import java.net.SocketException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -22,7 +21,6 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import static com.renomad.minum.SearchHelpers.*;
 import static com.renomad.minum.testing.TestFramework.*;

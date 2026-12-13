@@ -524,4 +524,13 @@ public abstract class AbstractDb<T extends DbData<?>> {
         if (newData.getIndex() < 0L) throw new DbException("Negative indexes are disallowed");
     }
 
+    /**
+     * A helper method to produce a standardized string for showing
+     * the path of the database directory, with forward slashes, regardless
+     * of which operating system is used.
+     */
+    protected static String normalizeDirectoryPath(Path dbDirectory) {
+       return dbDirectory.normalize().toString().replace('\\', '/');
+    }
+
 }

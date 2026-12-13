@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Map;
 
 import static com.renomad.minum.testing.TestFramework.*;
-import static com.renomad.minum.testing.TestFramework.shutdownTestingContext;
 
 public class BodyTests {
 

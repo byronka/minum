@@ -2,7 +2,6 @@ package com.renomad.minum.web;
 
 import com.renomad.minum.logging.TestLogger;
 import com.renomad.minum.security.ForbiddenUseException;
-import com.renomad.minum.logging.ThrowingSupplier;
 import com.renomad.minum.state.Context;
 import org.junit.*;
 import org.junit.rules.TestWatcher;
@@ -14,7 +13,6 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Supplier;
 
 import static com.renomad.minum.testing.TestFramework.*;

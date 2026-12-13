@@ -232,23 +232,26 @@ public final class FullSystem {
         }
 
         if (server != null) {
-            logger.logDebug(() -> " Stopping the server: " + server);
+            logger.logDebug(() -> "Stopping the server: " + server);
             server.close();
         }
 
         if (sslServer != null) {
-            logger.logDebug(() -> " Stopping the SSL server: " + server);
+            logger.logDebug(() -> "Stopping the SSL server: " + server);
             sslServer.close();
         }
-
-        logger.logDebug(() -> "Killing all the action queues: " + context.getActionQueueState().aqQueueAsString());
-        new ActionQueueKiller(context).killAllQueues();
 
         logger.logDebug(() -> "Deleting SYSTEM_RUNNING file, indicating Minum is no longer running");
         fileUtils.deleteIfExists(Path.of("SYSTEM_RUNNING"));
 
-        logger.logDebug(() -> String.format(
-                "%s %s says: Goodbye world!%n", TimeUtils.getTimestampIsoInstant(), fullSystemName));
+        // wait a moment for log messages to complete.  Logging depends on the queues.
+        MyThread.sleep(200);
+        logger.logDebug(() -> "Killing all the action queues: " + context.getActionQueueState().aqQueueAsString());
+        new ActionQueueKiller(context).killAllQueues();
+
+        MyThread.sleep(200);
+
+        System.out.println(TimeUtils.getTimestampIsoInstant() +" Minum ("+fullSystemName+") has shut down");
     }
 
     /**

@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.Map;
 
 import static com.renomad.minum.testing.TestFramework.*;
-import static com.renomad.minum.testing.TestFramework.shutdownTestingContext;
 import static com.renomad.minum.web.Response.buildLargeFileResponse;
 import static com.renomad.minum.web.Response.buildStreamingResponse;
 import static com.renomad.minum.web.StatusLine.StatusCode.CODE_200_OK;

@@ -2,7 +2,6 @@ package com.renomad.minum.queue;
 
 import com.renomad.minum.state.Context;
 import com.renomad.minum.logging.ILogger;
-import com.renomad.minum.utils.TimeUtils;
 
 /**
  * This class exists to properly kill off multiple action queues
@@ -29,11 +28,11 @@ public final class ActionQueueKiller {
      * instantiated in this call tree.
      */
     public void killAllQueues() {
-        logger.logDebug(() -> TimeUtils.getTimestampIsoInstant() + " Killing all queue threads. ");
+        logger.logDebug(() -> "Killing all queue threads.");
         for (AbstractActionQueue aq = context.getActionQueueState().pollFromQueue(); aq != null ; aq = context.getActionQueueState().pollFromQueue()) {
             AbstractActionQueue finalAq = aq;
             finalAq.stop();
-            logger.logDebug(() -> TimeUtils.getTimestampIsoInstant() + " killing " + ((ActionQueue)finalAq).getQueueThread());
+            logger.logDebug(() -> "killing " + ((ActionQueue)finalAq).getQueueThread());
             if (((ActionQueue)finalAq).getQueueThread() != null) {
                 hadToInterrupt = true;
                 System.out.println("had to interrupt " + finalAq);

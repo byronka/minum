@@ -78,7 +78,7 @@ public final class ActionQueue implements AbstractActionQueue {
                 this only gets called when we are trying to shut everything
                 down cleanly
                  */
-                logger.logDebug(() -> String.format("%s ActionQueue for %s is stopped.%n", TimeUtils.getTimestampIsoInstant(), name));
+                logger.logDebug(() -> String.format("ActionQueue for %s is stopped", name));
                 Thread.currentThread().interrupt();
             }
         };
@@ -119,19 +119,18 @@ public final class ActionQueue implements AbstractActionQueue {
      */
     @Override
     public void stop(int count, long sleepTime) {
-        String timestamp = TimeUtils.getTimestampIsoInstant();
-        logger.logDebug(() ->  String.format("%s Stopping queue %s", timestamp, this));
+        logger.logDebug(() ->  String.format("Stopping queue %s", this));
         stop = true;
         for (int i = 0; i < count; i++) {
             if (queue.isEmpty()) {
                 isStoppedStatus = true;
                 return;
             }
-            logger.logDebug(() ->  String.format("%s Queue not yet empty, has %d elements. waiting...%n",timestamp, queue.size()));
+            logger.logDebug(() ->  String.format("Queue not yet empty, has %d elements. waiting...",queue.size()));
             MyThread.sleep(sleepTime);
         }
         isStoppedStatus = true;
-        logger.logDebug(() -> String.format("%s Queue %s has %d elements left but we're done waiting.  Queue toString: %s", timestamp, this, queue.size(), queue));
+        logger.logDebug(() -> String.format("Queue %s has %d elements left but we're done waiting.  Queue toString: %s", this, queue.size(), queue));
     }
 
     /**

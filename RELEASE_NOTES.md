@@ -15,6 +15,22 @@ Release notes
   * 1: Refactoring, Maven as buildtool, _September 2023_
   * 0: Beta release, _August 2023_
 
+v11.0.5 December 13, 2026
+-------------------------
+
+Minor improvements.
+
+* Correcting an exception message.
+* Better `toString()` for databases
+* Better logging in databases:
+  * when adding an index to a database
+  * at startup
+  * at stop
+* Noticed unnecessary timestamps and newlines in some logs
+* Reworded some log statements for clarity
+* Removed unnecessary imports
+
+
 v11.0.4 October 24, 2026
 ------------------------
 
